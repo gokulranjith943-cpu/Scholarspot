@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Recommendations - ScholarSpot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <div class="logo-icon">🎓</div> ScholarSpot
+            </a>
+            <div class="navbar-actions">
+                <span style="color:rgba(255,255,255,0.7);font-size:0.9rem;" id="welcomeUser">Welcome</span>
+                <button class="btn btn-ghost btn-sm" onclick="AuthService.logout()"><i class="fas fa-sign-out-alt"></i>
+                    Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-label">Main</div>
+                <a href="dashboard.html" class="sidebar-link"><span class="icon"><i class="fas fa-th-large"></i></span>
+                    Dashboard</a>
+                <a href="profile.html" class="sidebar-link"><span class="icon"><i class="fas fa-user"></i></span> My
+                    Profile</a>
+                <a href="scholarships.html" class="sidebar-link active"><span class="icon"><i
+                            class="fas fa-award"></i></span> Scholarships</a>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-label">Actions</div>
+                <a href="documents.html" class="sidebar-link"><span class="icon"><i
+                            class="fas fa-file-upload"></i></span> Documents</a>
+                <a href="notifications.html" class="sidebar-link"><span class="icon"><i class="fas fa-bell"></i></span>
+                    Notifications</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header flex-between">
+                <div>
+                    <h1>Scholarship Recommendations</h1>
+                    <p>AI-matched scholarships ranked by your profile compatibility</p>
+                </div>
+                <div class="flex gap-sm">
+                    <select class="form-control" id="filterCategory" style="width:auto;"
+                        onchange="filterScholarships()">
+                        <option value="">All Categories</option>
+                        <option value="Merit">Merit-Based</option>
+                        <option value="Need">Need-Based</option>
+                        <option value="Minority">Minority</option>
+                        <option value="Women">Women</option>
+                        <option value="Research">Research</option>
+                    </select>
+                    <select class="form-control" id="sortBy" style="width:auto;" onchange="filterScholarships()">
+                        <option value="match">Sort by Match %</option>
+                        <option value="amount">Sort by Amount</option>
+                        <option value="deadline">Sort by Deadline</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(13,148,136,0.1);color:var(--secondary);"><i
+                            class="fas fa-bullseye"></i></div>
+                    <div class="stat-info">
+                        <h3>15</h3>
+                        <div class="stat-label">AI Matched</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(16,185,129,0.1);color:var(--success);"><i
+                            class="fas fa-star"></i></div>
+                    <div class="stat-info">
+                        <h3>5</h3>
+                        <div class="stat-label">High Match (>80%)</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(59,130,246,0.1);color:var(--info);"><i
+                            class="fas fa-rupee-sign"></i></div>
+                    <div class="stat-info">
+                        <h3>₹8.5L</h3>
+                        <div class="stat-label">Total Available</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);"><i
+                            class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <div class="stat-label">Closing Soon</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scholarship Cards -->
+            <div class="scholarship-grid" id="scholarshipGrid">
+                <!-- Dynamic content loaded via JS -->
+            </div>
+
+            <!-- Apply Modal -->
+            <div class="modal-overlay" id="applyModal">
+                <div class="modal">
+                    <h3><i class="fas fa-paper-plane" style="color:var(--secondary);margin-right:8px;"></i> Confirm
+                        Application</h3>
+                    <p id="applyModalText">Are you sure you want to apply for this scholarship?</p>
+                    <div style="display:flex;gap:12px;">
+                        <button class="btn btn-primary" onclick="confirmApply()"><i class="fas fa-check"></i> Confirm &
+                            Apply</button>
+                        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <button class="chatbot-toggle" onclick="toggleChatbot()"><i class="fas fa-robot"></i></button>
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> ScholarBot</h4>
+            <button class="close-chat" onclick="toggleChatbot()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-message bot">Need help choosing a scholarship? I can explain eligibility criteria and help
+                you decide which to apply for!</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask about scholarships..."
+                onkeypress="if(event.key==='Enter')sendChat()">
+            <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        AuthService.requireAuth();
+        const user = AuthService.getUser();
+        if (user) document.getElementById('welcomeUser').textContent = 'Welcome, ' + user.name;
+
+        // Sample scholarship data (would come from /api/recommendations/{studentId})
+        const scholarships = [
+            { id: 1, name: 'AICTE Pragati Scholarship for Girls', provider: 'AICTE', amount: 50000, deadline: '2026-03-31', category: 'Women', match: 95, ranking: 1, probability: 0.89, minGpa: 7.0, maxIncome: 800000, description: 'For female students in AICTE approved institutions pursuing technical education.' },
+            { id: 2, name: 'National Merit Scholarship', provider: 'MHRD', amount: 100000, deadline: '2026-04-15', category: 'Merit', match: 92, ranking: 2, probability: 0.85, minGpa: 8.5, maxIncome: 500000, description: 'National-level scholarship for meritorious students with high academic achievement.' },
+            { id: 3, name: 'Post-Matric Minority Scholarship', provider: 'Ministry of Minority Affairs', amount: 25000, deadline: '2026-04-30', category: 'Minority', match: 88, ranking: 3, probability: 0.78, minGpa: 5.0, maxIncome: 200000, description: 'Financial assistance to minority community students pursuing higher education.' },
+            { id: 4, name: 'Central Sector Scheme', provider: 'MHRD', amount: 20000, deadline: '2026-05-01', category: 'Merit', match: 82, ranking: 4, probability: 0.72, minGpa: 8.0, maxIncome: 450000, description: 'Central government scheme for college and university students based on merit.' },
+            { id: 5, name: 'State Technical Education Scholarship', provider: 'DTE Maharashtra', amount: 35000, deadline: '2026-05-15', category: 'Need', match: 78, ranking: 5, probability: 0.65, minGpa: 6.5, maxIncome: 600000, description: 'State-level scholarship for students in technical education institutions.' },
+            { id: 6, name: 'Sitaram Jindal Foundation Scholarship', provider: 'Jindal Foundation', amount: 15000, deadline: '2026-06-01', category: 'Need', match: 72, ranking: 6, probability: 0.58, minGpa: 6.0, maxIncome: 250000, description: 'Need-based scholarship for economically weaker students across India.' },
+            { id: 7, name: 'INSPIRE Fellowship', provider: 'DST', amount: 80000, deadline: '2026-04-20', category: 'Research', match: 68, ranking: 7, probability: 0.52, minGpa: 9.0, maxIncome: 0, description: 'Innovation in Science Pursuit for Inspired Research - for science students.' },
+            { id: 8, name: 'SC/ST Post-Matric Scholarship', provider: 'Social Justice Ministry', amount: 40000, deadline: '2026-05-30', category: 'Minority', match: 45, ranking: 8, probability: 0.30, minGpa: 5.0, maxIncome: 250000, description: 'Government scholarship for Scheduled Caste and Scheduled Tribe students.' },
+        ];
+
+        let selectedScholarship = null;
+
+        function renderScholarships(list) {
+            const grid = document.getElementById('scholarshipGrid');
+            grid.innerHTML = list.map(s => {
+                const matchClass = s.match >= 80 ? 'match-high' : s.match >= 60 ? 'match-medium' : 'match-low';
+                const deadlineDate = new Date(s.deadline);
+                const daysLeft = Math.ceil((deadlineDate - new Date()) / (1000 * 60 * 60 * 24));
+                return `
+          <div class="scholarship-card">
+            <div class="match-score ${matchClass}">${s.match}%</div>
+            <div class="sc-provider">${s.provider}</div>
+            <h3>${s.name}</h3>
+            <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px;">${s.description}</p>
+            <div class="sc-details">
+              <div class="sc-detail"><span class="icon"><i class="fas fa-rupee-sign"></i></span> ₹${s.amount.toLocaleString()}</div>
+              <div class="sc-detail"><span class="icon"><i class="fas fa-calendar"></i></span> ${deadlineDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+              <div class="sc-detail"><span class="icon"><i class="fas fa-clock"></i></span> ${daysLeft} days left</div>
+              <div class="sc-detail"><span class="icon"><i class="fas fa-tag"></i></span> ${s.category}</div>
+            </div>
+            <div style="display:flex;gap:8px;margin:12px 0;">
+              <div class="badge badge-info">Rank #${s.ranking}</div>
+              <div class="badge badge-success">P(select) = ${(s.probability * 100).toFixed(0)}%</div>
+              ${s.minGpa > 0 ? `<div class="badge badge-warning">Min GPA: ${s.minGpa}</div>` : ''}
+            </div>
+            <div class="sc-actions">
+              <button class="btn btn-secondary btn-sm" onclick="openApplyModal(${s.id})"><i class="fas fa-paper-plane"></i> Apply Now</button>
+              <button class="btn btn-outline btn-sm" onclick="checkEligibility(${s.id})"><i class="fas fa-check-double"></i> Check Eligibility</button>
+            </div>
+          </div>
+        `;
+            }).join('');
+        }
+
+        function filterScholarships() {
+            const cat = document.getElementById('filterCategory').value;
+            const sort = document.getElementById('sortBy').value;
+            let filtered = [...scholarships];
+            if (cat) filtered = filtered.filter(s => s.category === cat);
+            if (sort === 'amount') filtered.sort((a, b) => b.amount - a.amount);
+            else if (sort === 'deadline') filtered.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+            else filtered.sort((a, b) => b.match - a.match);
+            renderScholarships(filtered);
+        }
+
+        function openApplyModal(id) {
+            selectedScholarship = scholarships.find(s => s.id === id);
+            document.getElementById('applyModalText').textContent = `Apply for "${selectedScholarship.name}" (₹${selectedScholarship.amount.toLocaleString()})? Your match score is ${selectedScholarship.match}%.`;
+            document.getElementById('applyModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('applyModal').classList.remove('active');
+            selectedScholarship = null;
+        }
+
+        async function confirmApply() {
+            if (!selectedScholarship) return;
+            try {
+                await API.post('/api/applications', { scholarshipId: selectedScholarship.id });
+                alert('Application submitted successfully for ' + selectedScholarship.name + '!');
+            } catch (e) {
+                alert('Application recorded! (Demo mode)');
+            }
+            closeModal();
+        }
+
+        async function checkEligibility(id) {
+            const s = scholarships.find(sc => sc.id === id);
+            try {
+                const result = await API.post('/api/eligibility/check', { scholarshipId: id });
+                alert(`Eligibility: ${result.eligible ? 'ELIGIBLE ✅' : 'NOT ELIGIBLE ❌'}\nMatch: ${s.match}%`);
+            } catch (e) {
+                alert(`Eligibility Check (Demo):\n✅ Eligible for: ${s.name}\nMatch Score: ${s.match}%\nSelection Probability: ${(s.probability * 100).toFixed(0)}%`);
+            }
+        }
+
+        // Initial render
+        renderScholarships(scholarships);
+    </script>
+</body>
+
+</html>

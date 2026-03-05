@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScholarSpot - AI-Driven Scholarship Identification System that helps students find, verify, and apply for scholarships using AI/ML.">
+  <title>ScholarSpot - AI-Driven Scholarship Identification System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="logo-icon">🎓</div>
+        ScholarSpot
+      </a>
+      <ul class="navbar-links" id="navLinks">
+        <li><a href="#features" class="active">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#ai-tech">AI Technology</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-secondary btn-sm">Get Started</a>
+      </div>
+      <button class="mobile-toggle" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-sparkles"></i>
+          AI-Powered Scholarship Discovery
+        </div>
+        <h1>Find Your Perfect <span>Scholarship</span> with AI Intelligence</h1>
+        <p>ScholarSpot uses advanced Machine Learning algorithms to match students with the most relevant scholarships, verify documents using OCR, and provide intelligent recommendations — all in one seamless platform.</p>
+        <div class="hero-buttons">
+          <a href="register.html" class="btn btn-secondary btn-lg">
+            <i class="fas fa-rocket"></i> Start Free Today
+          </a>
+          <a href="#how-it-works" class="btn btn-ghost btn-lg">
+            <i class="fas fa-play-circle"></i> See How It Works
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="number">5,000+</div>
+            <div class="label">Scholarships Listed</div>
+          </div>
+          <div class="hero-stat">
+            <div class="number">95%</div>
+            <div class="label">Match Accuracy</div>
+          </div>
+          <div class="hero-stat">
+            <div class="number">10K+</div>
+            <div class="label">Students Helped</div>
+          </div>
+          <div class="hero-stat">
+            <div class="number">₹50Cr+</div>
+            <div class="label">Funds Connected</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Features</div>
+        <h2>Intelligent Scholarship Management</h2>
+        <p>Powered by cutting-edge AI and ML technologies to streamline your scholarship journey</p>
+      </div>
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon secondary"><i class="fas fa-brain"></i></div>
+          <h3>AI Recommendation Engine</h3>
+          <p>Our Random Forest and Collaborative Filtering models analyze your profile to recommend scholarships with the highest match probability.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon primary"><i class="fas fa-check-double"></i></div>
+          <h3>Auto Eligibility Check</h3>
+          <p>Decision Tree algorithms automatically verify your eligibility against hundreds of scholarship criteria in seconds.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon accent"><i class="fas fa-file-alt"></i></div>
+          <h3>OCR Document Verification</h3>
+          <p>Upload certificates and documents — Tesseract OCR extracts text, validates content, and flags any discrepancies.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon info"><i class="fas fa-robot"></i></div>
+          <h3>AI Chat Assistant</h3>
+          <p>Get instant answers about eligibility, required documents, and application guidance from our intelligent chatbot.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon success"><i class="fas fa-chart-line"></i></div>
+          <h3>Analytics Dashboard</h3>
+          <p>Admins get powerful analytics with trend charts, category insights, success rates, and predictive visualizations.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon danger"><i class="fas fa-shield-alt"></i></div>
+          <h3>Fraud Detection</h3>
+          <p>Advanced verification algorithms detect suspicious document uploads and flag potential fraudulent applications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works" style="background: var(--border-light);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Process</div>
+        <h2>How ScholarSpot Works</h2>
+        <p>From registration to scholarship approval — a seamless AI-powered journey</p>
+      </div>
+      <div class="features-grid">
+        <div class="card" style="text-align:center;">
+          <div class="card-icon primary" style="margin:0 auto 16px;font-size:1.8rem;width:70px;height:70px;">
+            <i class="fas fa-user-plus"></i>
+          </div>
+          <h3>1. Create Your Profile</h3>
+          <p>Register and fill in your academic, financial, and personal details to build your scholarship profile.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="card-icon secondary" style="margin:0 auto 16px;font-size:1.8rem;width:70px;height:70px;">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <h3>2. AI Matches & Ranks</h3>
+          <p>Our ML models analyze your profile and rank all available scholarships by match percentage and selection probability.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div class="card-icon accent" style="margin:0 auto 16px;font-size:1.8rem;width:70px;height:70px;">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+          <h3>3. Apply & Track</h3>
+          <p>Upload documents for OCR verification, submit applications, and track your status with real-time notifications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Technology Section -->
+  <section class="section" id="ai-tech">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Technology</div>
+        <h2>AI & ML Under the Hood</h2>
+        <p>State-of-the-art machine learning models powering every recommendation</p>
+      </div>
+      <div class="features-grid">
+        <div class="card">
+          <div class="card-icon primary"><i class="fas fa-project-diagram"></i></div>
+          <h3>Decision Tree Classifier</h3>
+          <p>Binary eligibility decisions based on GPA, income, category, location, and course criteria with 92% accuracy.</p>
+          <div style="margin-top:12px;">
+            <div class="badge badge-primary">Eligibility Check</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon success"><i class="fas fa-tree"></i></div>
+          <h3>Random Forest Ensemble</h3>
+          <p>Ensemble of 100+ decision trees provides robust match percentage, ranking scores, and selection probability.</p>
+          <div style="margin-top:12px;">
+            <div class="badge badge-success">Prediction Engine</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon secondary"><i class="fas fa-users"></i></div>
+          <h3>Collaborative Filtering</h3>
+          <p>Learns from similar student profiles and their scholarship outcomes to generate personalized recommendations.</p>
+          <div style="margin-top:12px;">
+            <div class="badge badge-info">Recommendations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background: var(--gradient-hero); color: #fff; text-align: center;">
+    <div class="container">
+      <h2 style="font-size:2.5rem;margin-bottom:16px;color:#fff;">Ready to Find Your Scholarship?</h2>
+      <p style="color:rgba(255,255,255,0.7);max-width:600px;margin:0 auto 32px;font-size:1.1rem;">
+        Join thousands of students who have already discovered perfect scholarship matches through our AI-powered platform.
+      </p>
+      <div class="flex-center gap-md">
+        <a href="register.html" class="btn btn-secondary btn-lg"><i class="fas fa-graduation-cap"></i> Create Free Account</a>
+        <a href="admin-login.html" class="btn btn-ghost btn-lg"><i class="fas fa-lock"></i> Admin Portal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 style="display:flex;align-items:center;gap:8px;font-size:1.3rem;">🎓 ScholarSpot</h4>
+          <p style="margin-top:12px;">AI-Driven Scholarship Identification System — helping students discover, verify, and apply for scholarships using cutting-edge AI and Machine Learning technologies.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="login.html">Student Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#">API Documentation</a></li>
+            <li><a href="#">Setup Guide</a></li>
+            <li><a href="#">GitHub Repository</a></li>
+            <li><a href="#">Research Paper</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:admin@scholarspot.ai"><i class="fas fa-envelope"></i> admin@scholarspot.ai</a></li>
+            <li><a href="#"><i class="fas fa-phone"></i> +91 98765 43210</a></li>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Engineering College</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ScholarSpot — Final Year Engineering Project. Built with ❤️ using AI/ML.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      document.getElementById('navLinks').classList.toggle('mobile-open');
+    }
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const el = document.querySelector(a.getAttribute('href'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.style.background = window.scrollY > 50 ? 'rgba(15,23,42,0.98)' : 'rgba(15,23,42,0.95)';
+    });
+  </script>
+</body>
+</html>

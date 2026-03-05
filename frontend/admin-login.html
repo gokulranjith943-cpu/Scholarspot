@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - ScholarSpot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="logo">
+                <div class="logo-icon">🎓</div> ScholarSpot
+            </div>
+            <h2>Admin Portal</h2>
+            <p class="subtitle">Sign in with your administrator credentials</p>
+            <div id="loginError"
+                style="display:none;background:rgba(239,68,68,0.1);border:1px solid var(--danger);border-radius:var(--radius-md);padding:12px;margin-bottom:16px;color:var(--danger);font-size:0.88rem;text-align:center;">
+            </div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Admin Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="admin@scholarspot.ai" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <div style="position:relative;">
+                        <input type="password" id="password" class="form-control" placeholder="Admin password" required
+                            style="padding-right:42px;">
+                        <button type="button" onclick="togglePassword('password', this)"
+                            style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-light);font-size:1rem;padding:4px;"
+                            title="Show password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="loginBtn">
+                    <i class="fas fa-shield-alt"></i> Admin Sign In
+                </button>
+            </form>
+            <div class="divider">— or —</div>
+            <a href="login.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;">
+                <i class="fas fa-user"></i> Student Login
+            </a>
+            <p class="footer-text" style="margin-top:20px;font-size:0.8rem;color:var(--text-light);">
+                Demo: admin@scholarspot.ai / admin123
+            </p>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function togglePassword(fieldId, btn) {
+            const input = document.getElementById(fieldId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+                btn.title = 'Hide password';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+                btn.title = 'Show password';
+            }
+        }
+        if (AuthService.isAuthenticated()) { const u = AuthService.getUser(); if (u && u.role === 'ADMIN') window.location.href = 'admin-dashboard.html'; }
+        async function handleAdminLogin(e) {
+            e.preventDefault(); const btn = document.getElementById('loginBtn'), err = document.getElementById('loginError');
+            err.style.display = 'none'; btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;"></div> Signing in...'; btn.disabled = true;
+            try {
+                const data = await API.post('/api/auth/login', { email: document.getElementById('email').value, password: document.getElementById('password').value });
+                if (data.user.role !== 'ADMIN') { err.textContent = 'Access denied. Admin credentials required.'; err.style.display = 'block'; btn.innerHTML = '<i class="fas fa-shield-alt"></i> Admin Sign In'; btn.disabled = false; return; }
+                AuthService.setToken(data.token); AuthService.setUser(data.user); window.location.href = 'admin-dashboard.html';
+            } catch (er) { err.textContent = er.message || 'Invalid credentials.'; err.style.display = 'block'; btn.innerHTML = '<i class="fas fa-shield-alt"></i> Admin Sign In'; btn.disabled = false; }
+        }
+    </script>
+</body>
+
+</html>

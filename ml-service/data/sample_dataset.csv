@@ -1,0 +1,51 @@
+student_id,name,gpa,income,category,course,location,scholarship_id,scholarship_name,eligible,match_score,selected
+1,Rahul Sharma,8.5,300000,General,B.Tech,Maharashtra,1,AICTE Pragati,1,92,1
+2,Priya Patel,9.2,200000,OBC,B.Tech,Gujarat,1,AICTE Pragati,1,95,1
+3,Amit Kumar,7.8,450000,General,M.Tech,Delhi,2,National Merit,1,78,0
+4,Fatima Khan,8.0,150000,Minority,B.E.,Karnataka,3,Post-Matric Minority,1,88,1
+5,Sneha Reddy,9.0,250000,OBC,B.Tech,Telangana,2,National Merit,1,90,1
+6,Ravi Gupta,6.5,500000,General,BCA,Uttar Pradesh,4,Central Sector,0,45,0
+7,Deepa Nair,8.8,180000,General,M.Sc,Kerala,5,State Technical,1,85,1
+8,Arjun Singh,7.2,350000,SC,B.Tech,Rajasthan,6,Jindal Foundation,1,72,1
+9,Kavya Das,9.5,120000,ST,B.Tech,Madhya Pradesh,7,INSPIRE Fellowship,1,96,1
+10,Rohit Verma,6.8,600000,General,MBA,Maharashtra,4,Central Sector,0,38,0
+11,Meera Joshi,8.3,280000,OBC,B.E.,Tamil Nadu,1,AICTE Pragati,1,82,1
+12,Suresh Yadav,7.5,400000,OBC,M.Tech,Bihar,5,State Technical,1,68,0
+13,Aisha Begum,8.7,160000,Minority,B.Tech,West Bengal,3,Post-Matric Minority,1,90,1
+14,Vikram Chauhan,9.1,220000,General,PhD,Delhi,7,INSPIRE Fellowship,1,93,1
+15,Pooja Mishra,7.0,550000,EWS,BCA,Uttar Pradesh,6,Jindal Foundation,0,42,0
+16,Karthik R,8.9,190000,SC,B.Tech,Tamil Nadu,8,SC/ST Scholarship,1,91,1
+17,Nidhi Agarwal,8.4,310000,General,M.E.,Maharashtra,2,National Merit,1,80,1
+18,Sanjay Patil,6.2,700000,OBC,B.Tech,Karnataka,4,Central Sector,0,32,0
+19,Lakshmi S,9.3,140000,ST,M.Sc,Kerala,7,INSPIRE Fellowship,1,94,1
+20,Rajesh Kumar,7.8,380000,SC,B.E.,Bihar,8,SC/ST Scholarship,1,75,1
+21,Ananya Iyer,8.6,260000,General,B.Tech,Tamil Nadu,1,AICTE Pragati,1,84,1
+22,Mohammed Ali,7.3,420000,Minority,M.Tech,Andhra Pradesh,3,Post-Matric Minority,1,70,0
+23,Divya Sharma,9.0,175000,EWS,B.Tech,Rajasthan,2,National Merit,1,89,1
+24,Gaurav Singh,6.7,650000,General,BCA,Delhi,6,Jindal Foundation,0,35,0
+25,Shruti Menon,8.1,295000,OBC,B.E.,Kerala,5,State Technical,1,76,1
+26,Arun Prasad,7.9,330000,General,M.Tech,Karnataka,4,Central Sector,1,72,1
+27,Rekha Devi,8.8,110000,SC,B.Tech,Bihar,8,SC/ST Scholarship,1,92,1
+28,Hassan Sheikh,7.5,240000,Minority,MBA,Maharashtra,3,Post-Matric Minority,1,74,1
+29,Swati Kulkarni,9.4,200000,General,PhD,Maharashtra,7,INSPIRE Fellowship,1,95,1
+30,Pavan Kumar,6.9,480000,OBC,B.Tech,Andhra Pradesh,5,State Technical,0,48,0
+31,Neha Tiwari,8.2,270000,General,B.Tech,Madhya Pradesh,1,AICTE Pragati,1,80,1
+32,Siddharth Roy,7.6,360000,General,M.E.,West Bengal,2,National Merit,0,65,0
+33,Zainab Parveen,8.5,130000,Minority,B.E.,Uttar Pradesh,3,Post-Matric Minority,1,87,1
+34,Varun Khanna,9.1,250000,General,B.Tech,Delhi,2,National Merit,1,91,1
+35,Aditi Saxena,7.4,430000,EWS,MCA,Rajasthan,6,Jindal Foundation,1,58,0
+36,Ganesh M,8.0,210000,SC,B.Tech,Tamil Nadu,8,SC/ST Scholarship,1,82,1
+37,Ritu Sharma,8.7,185000,OBC,M.Sc,Gujarat,5,State Technical,1,83,1
+38,Imran Hussain,7.1,520000,Minority,B.Tech,Karnataka,4,Central Sector,0,40,0
+39,Pallavi Jha,9.2,165000,General,B.Tech,Bihar,1,AICTE Pragati,1,93,1
+40,Manoj Tiwari,6.4,580000,OBC,BCA,Uttar Pradesh,6,Jindal Foundation,0,30,0
+41,Sunita Kumari,8.3,195000,ST,B.E.,Madhya Pradesh,8,SC/ST Scholarship,1,85,1
+42,Prakash Rao,7.7,340000,General,M.Tech,Andhra Pradesh,4,Central Sector,1,70,1
+43,Ayesha Rahman,8.9,140000,Minority,B.Tech,West Bengal,3,Post-Matric Minority,1,91,1
+44,Rajat Kapoor,9.0,300000,General,PhD,Maharashtra,7,INSPIRE Fellowship,1,88,1
+45,Geeta Devi,7.2,460000,SC,B.Tech,Rajasthan,8,SC/ST Scholarship,1,62,0
+46,Nitin Jain,8.4,280000,General,B.Tech,Gujarat,2,National Merit,1,81,1
+47,Shobha Rani,7.8,220000,OBC,M.E.,Karnataka,5,State Technical,1,75,1
+48,Abdul Kareem,6.6,540000,Minority,BCA,Tamil Nadu,4,Central Sector,0,36,0
+49,Chitra S,9.3,155000,General,B.Tech,Kerala,1,AICTE Pragati,1,94,1
+50,Yogesh Patel,8.1,370000,OBC,M.Tech,Gujarat,5,State Technical,1,73,1

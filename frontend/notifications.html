@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - ScholarSpot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <div class="logo-icon">🎓</div> ScholarSpot
+            </a>
+            <div class="navbar-actions">
+                <span style="color:rgba(255,255,255,0.7);font-size:0.9rem;" id="welcomeUser">Welcome</span>
+                <button class="btn btn-ghost btn-sm" onclick="AuthService.logout()"><i class="fas fa-sign-out-alt"></i>
+                    Logout</button>
+            </div>
+        </div>
+    </nav>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-label">Main</div>
+                <a href="dashboard.html" class="sidebar-link"><span class="icon"><i class="fas fa-th-large"></i></span>
+                    Dashboard</a>
+                <a href="profile.html" class="sidebar-link"><span class="icon"><i class="fas fa-user"></i></span> My
+                    Profile</a>
+                <a href="scholarships.html" class="sidebar-link"><span class="icon"><i class="fas fa-award"></i></span>
+                    Scholarships</a>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-label">Actions</div>
+                <a href="documents.html" class="sidebar-link"><span class="icon"><i
+                            class="fas fa-file-upload"></i></span> Documents</a>
+                <a href="notifications.html" class="sidebar-link active"><span class="icon"><i
+                            class="fas fa-bell"></i></span> Notifications</a>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="page-header flex-between">
+                <div>
+                    <h1>Notifications</h1>
+                    <p>Stay updated on your scholarship applications and deadlines</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="markAllRead()"><i class="fas fa-check-double"></i> Mark
+                    All Read</button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(59,130,246,0.1);color:var(--info);"><i
+                            class="fas fa-bell"></i></div>
+                    <div class="stat-info">
+                        <h3>8</h3>
+                        <div class="stat-label">Total</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(13,148,136,0.1);color:var(--secondary);"><i
+                            class="fas fa-envelope"></i></div>
+                    <div class="stat-info">
+                        <h3>3</h3>
+                        <div class="stat-label">Unread</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);"><i
+                            class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>2</h3>
+                        <div class="stat-label">Deadline Alerts</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="notification-list" id="notifList">
+                    <div class="notification-item unread">
+                        <div class="notif-icon" style="background:rgba(16,185,129,0.1);color:var(--success);"><i
+                                class="fas fa-check-circle"></i></div>
+                        <div class="notif-content">
+                            <h4>Application Approved!</h4>
+                            <p>Your application for "National Merit Scholarship" has been approved. ₹1,00,000 will be
+                                credited to your account.</p>
+                        </div>
+                        <div class="notif-time">2 hours ago</div>
+                    </div>
+                    <div class="notification-item unread">
+                        <div class="notif-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);"><i
+                                class="fas fa-clock"></i></div>
+                        <div class="notif-content">
+                            <h4>Deadline Reminder</h4>
+                            <p>AICTE Pragati Scholarship deadline is in 5 days (Mar 31, 2026). Complete your application
+                                now!</p>
+                        </div>
+                        <div class="notif-time">5 hours ago</div>
+                    </div>
+                    <div class="notification-item unread">
+                        <div class="notif-icon" style="background:rgba(59,130,246,0.1);color:var(--info);"><i
+                                class="fas fa-file-alt"></i></div>
+                        <div class="notif-content">
+                            <h4>Document Verified</h4>
+                            <p>Your Academic Marksheet has been verified via OCR. Confidence: 96.3%</p>
+                        </div>
+                        <div class="notif-time">1 day ago</div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notif-icon" style="background:rgba(13,148,136,0.1);color:var(--secondary);"><i
+                                class="fas fa-star"></i></div>
+                        <div class="notif-content">
+                            <h4>New Scholarship Match</h4>
+                            <p>AI found 3 new scholarships matching your profile with >75% compatibility.</p>
+                        </div>
+                        <div class="notif-time">2 days ago</div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notif-icon" style="background:rgba(239,68,68,0.1);color:var(--danger);"><i
+                                class="fas fa-times-circle"></i></div>
+                        <div class="notif-content">
+                            <h4>Application Update</h4>
+                            <p>Your application for "Rural Education Fund" was not selected. You can try other matching
+                                scholarships.</p>
+                        </div>
+                        <div class="notif-time">3 days ago</div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notif-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);"><i
+                                class="fas fa-exclamation-triangle"></i></div>
+                        <div class="notif-content">
+                            <h4>Profile Incomplete</h4>
+                            <p>Complete your profile to unlock better AI recommendations. Current: 70%</p>
+                        </div>
+                        <div class="notif-time">5 days ago</div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notif-icon" style="background:rgba(59,130,246,0.1);color:var(--info);"><i
+                                class="fas fa-paper-plane"></i></div>
+                        <div class="notif-content">
+                            <h4>Application Submitted</h4>
+                            <p>Your application for "State Technical Award" has been submitted successfully.</p>
+                        </div>
+                        <div class="notif-time">1 week ago</div>
+                    </div>
+                    <div class="notification-item">
+                        <div class="notif-icon" style="background:rgba(16,185,129,0.1);color:var(--success);"><i
+                                class="fas fa-user-check"></i></div>
+                        <div class="notif-content">
+                            <h4>Welcome to ScholarSpot!</h4>
+                            <p>Your account has been created. Start by completing your profile for AI recommendations.
+                            </p>
+                        </div>
+                        <div class="notif-time">2 weeks ago</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        AuthService.requireAuth();
+        const user = AuthService.getUser();
+        if (user) document.getElementById('welcomeUser').textContent = 'Welcome, ' + user.name;
+        function markAllRead() { document.querySelectorAll('.notification-item.unread').forEach(n => n.classList.remove('unread')); }
+    </script>
+</body>
+
+</html>

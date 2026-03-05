@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ScholarSpot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <div class="logo-icon">🎓</div> ScholarSpot
+            </a>
+            <div class="navbar-actions">
+                <span style="color:rgba(255,255,255,0.7);font-size:0.9rem;" id="welcomeUser">Welcome</span>
+                <button class="btn btn-ghost btn-sm" onclick="AuthService.logout()"><i class="fas fa-sign-out-alt"></i>
+                    Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-label">Main</div>
+                <a href="dashboard.html" class="sidebar-link"><span class="icon"><i class="fas fa-th-large"></i></span>
+                    Dashboard</a>
+                <a href="profile.html" class="sidebar-link active"><span class="icon"><i class="fas fa-user"></i></span>
+                    My Profile</a>
+                <a href="scholarships.html" class="sidebar-link"><span class="icon"><i class="fas fa-award"></i></span>
+                    Scholarships</a>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-label">Actions</div>
+                <a href="documents.html" class="sidebar-link"><span class="icon"><i
+                            class="fas fa-file-upload"></i></span> Documents</a>
+                <a href="notifications.html" class="sidebar-link"><span class="icon"><i class="fas fa-bell"></i></span>
+                    Notifications</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>My Profile</h1>
+                <p>Manage your academic and personal information for better scholarship matching.</p>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Profile Sidebar -->
+                <div>
+                    <div class="card" style="text-align:center;">
+                        <div class="avatar-large" id="avatarInitials">JD</div>
+                        <h3 id="profileName">John Doe</h3>
+                        <p style="color:var(--text-secondary);font-size:0.88rem;" id="profileEmail">john@university.edu
+                        </p>
+                        <div class="badge badge-info mt-2" id="profileRole">Student</div>
+
+                        <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;">
+
+                        <div style="text-align:left;">
+                            <div style="margin-bottom:12px;">
+                                <div
+                                    style="font-size:0.78rem;color:var(--text-secondary);text-transform:uppercase;font-weight:700;">
+                                    Course</div>
+                                <div style="font-weight:600;" id="profileCourse">B.Tech</div>
+                            </div>
+                            <div style="margin-bottom:12px;">
+                                <div
+                                    style="font-size:0.78rem;color:var(--text-secondary);text-transform:uppercase;font-weight:700;">
+                                    GPA</div>
+                                <div style="font-weight:600;" id="profileGpa">8.5</div>
+                            </div>
+                            <div style="margin-bottom:12px;">
+                                <div
+                                    style="font-size:0.78rem;color:var(--text-secondary);text-transform:uppercase;font-weight:700;">
+                                    Category</div>
+                                <div style="font-weight:600;" id="profileCategory">General</div>
+                            </div>
+                            <div style="margin-bottom:12px;">
+                                <div
+                                    style="font-size:0.78rem;color:var(--text-secondary);text-transform:uppercase;font-weight:700;">
+                                    Location</div>
+                                <div style="font-weight:600;" id="profileLocation">Maharashtra</div>
+                            </div>
+                            <div>
+                                <div
+                                    style="font-size:0.78rem;color:var(--text-secondary);text-transform:uppercase;font-weight:700;">
+                                    Annual Income</div>
+                                <div style="font-weight:600;" id="profileIncome">₹3,00,000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Profile Form -->
+                <div>
+                    <div class="card">
+                        <h3 style="margin-bottom:20px;"><i class="fas fa-edit"
+                                style="color:var(--secondary);margin-right:8px;"></i> Edit Profile</h3>
+
+                        <div id="profileMsg"
+                            style="display:none;border-radius:var(--radius-md);padding:12px;margin-bottom:16px;font-size:0.88rem;text-align:center;">
+                        </div>
+
+                        <form id="profileForm" onsubmit="handleProfileUpdate(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editName">Full Name</label>
+                                    <input type="text" id="editName" class="form-control" value="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editEmail">Email</label>
+                                    <input type="email" id="editEmail" class="form-control" value="john@university.edu"
+                                        disabled>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editCourse">Course</label>
+                                    <select id="editCourse" class="form-control" required>
+                                        <option value="B.Tech">B.Tech</option>
+                                        <option value="B.E.">B.E.</option>
+                                        <option value="M.Tech">M.Tech</option>
+                                        <option value="M.E.">M.E.</option>
+                                        <option value="BCA">BCA</option>
+                                        <option value="MCA">MCA</option>
+                                        <option value="B.Sc">B.Sc</option>
+                                        <option value="M.Sc">M.Sc</option>
+                                        <option value="MBA">MBA</option>
+                                        <option value="PhD">PhD</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editGpa">GPA / CGPA</label>
+                                    <input type="number" id="editGpa" class="form-control" step="0.01" min="0" max="10"
+                                        value="8.5" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editCategory">Category</label>
+                                    <select id="editCategory" class="form-control" required>
+                                        <option value="General">General</option>
+                                        <option value="OBC">OBC</option>
+                                        <option value="SC">SC</option>
+                                        <option value="ST">ST</option>
+                                        <option value="EWS">EWS</option>
+                                        <option value="Minority">Minority</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editIncome">Annual Family Income (₹)</label>
+                                    <input type="number" id="editIncome" class="form-control" value="300000" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="editLocation">State</label>
+                                <select id="editLocation" class="form-control" required>
+                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Maharashtra" selected>Maharashtra</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;">
+
+                            <h4 style="font-size:0.95rem;margin-bottom:16px;"><i class="fas fa-lock"
+                                    style="color:var(--warning);margin-right:8px;"></i> Change Password (Optional)</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="currentPass">Current Password</label>
+                                    <input type="password" id="currentPass" class="form-control"
+                                        placeholder="Current password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newPass">New Password</label>
+                                    <input type="password" id="newPass" class="form-control" placeholder="New password">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary mt-2" id="saveBtn">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        AuthService.requireAuth();
+        const user = AuthService.getUser();
+        if (user) {
+            document.getElementById('welcomeUser').textContent = 'Welcome, ' + user.name;
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileEmail').textContent = user.email;
+            document.getElementById('avatarInitials').textContent = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('editName').value = user.name;
+            document.getElementById('editEmail').value = user.email;
+        }
+
+        async function handleProfileUpdate(e) {
+            e.preventDefault();
+            const msgDiv = document.getElementById('profileMsg');
+            const btn = document.getElementById('saveBtn');
+            btn.innerHTML = '<div class="spinner" style="width:18px;height:18px;border-width:2px;"></div> Saving...';
+            btn.disabled = true;
+
+            try {
+                const payload = {
+                    name: document.getElementById('editName').value,
+                    course: document.getElementById('editCourse').value,
+                    gpa: parseFloat(document.getElementById('editGpa').value),
+                    category: document.getElementById('editCategory').value,
+                    income: parseInt(document.getElementById('editIncome').value),
+                    location: document.getElementById('editLocation').value
+                };
+
+                const currentPass = document.getElementById('currentPass').value;
+                const newPass = document.getElementById('newPass').value;
+                if (currentPass && newPass) {
+                    payload.currentPassword = currentPass;
+                    payload.newPassword = newPass;
+                }
+
+                await API.put('/api/students/profile', payload);
+
+                // Update displayed profile
+                document.getElementById('profileName').textContent = payload.name;
+                document.getElementById('profileCourse').textContent = payload.course;
+                document.getElementById('profileGpa').textContent = payload.gpa;
+                document.getElementById('profileCategory').textContent = payload.category;
+                document.getElementById('profileIncome').textContent = '₹' + payload.income.toLocaleString('en-IN');
+                document.getElementById('profileLocation').textContent = payload.location;
+                document.getElementById('avatarInitials').textContent = payload.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+                // Update stored user
+                const updatedUser = { ...AuthService.getUser(), name: payload.name };
+                AuthService.setUser(updatedUser);
+                document.getElementById('welcomeUser').textContent = 'Welcome, ' + payload.name;
+
+                msgDiv.style.background = 'rgba(16,185,129,0.1)';
+                msgDiv.style.border = '1px solid var(--success)';
+                msgDiv.style.color = 'var(--success)';
+                msgDiv.textContent = 'Profile updated successfully!';
+                msgDiv.style.display = 'block';
+            } catch (err) {
+                msgDiv.style.background = 'rgba(239,68,68,0.1)';
+                msgDiv.style.border = '1px solid var(--danger)';
+                msgDiv.style.color = 'var(--danger)';
+                msgDiv.textContent = err.message || 'Failed to update profile.';
+                msgDiv.style.display = 'block';
+            }
+
+            btn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+            btn.disabled = false;
+            setTimeout(() => msgDiv.style.display = 'none', 4000);
+        }
+    </script>
+</body>
+
+</html>

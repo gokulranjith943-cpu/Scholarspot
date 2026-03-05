@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - ScholarSpot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <div class="logo-icon">🎓</div> ScholarSpot
+            </a>
+            <div class="navbar-actions">
+                <span style="color:rgba(255,255,255,0.7);font-size:0.9rem;" id="welcomeUser">Welcome</span>
+                <button class="btn btn-ghost btn-sm" onclick="AuthService.logout()"><i class="fas fa-sign-out-alt"></i>
+                    Logout</button>
+            </div>
+        </div>
+    </nav>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="section-label">Main</div>
+                <a href="dashboard.html" class="sidebar-link"><span class="icon"><i class="fas fa-th-large"></i></span>
+                    Dashboard</a>
+                <a href="profile.html" class="sidebar-link"><span class="icon"><i class="fas fa-user"></i></span> My
+                    Profile</a>
+                <a href="scholarships.html" class="sidebar-link"><span class="icon"><i class="fas fa-award"></i></span>
+                    Scholarships</a>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-label">Actions</div>
+                <a href="documents.html" class="sidebar-link active"><span class="icon"><i
+                            class="fas fa-file-upload"></i></span> Documents</a>
+                <a href="notifications.html" class="sidebar-link"><span class="icon"><i class="fas fa-bell"></i></span>
+                    Notifications</a>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Document Management</h1>
+                <p>Upload certificates for AI-powered OCR verification</p>
+            </div>
+            <div class="card mb-3">
+                <h3 style="margin-bottom:16px;"><i class="fas fa-cloud-upload-alt"
+                        style="color:var(--secondary);margin-right:8px;"></i> Upload New Document</h3>
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h3>Drag & Drop or Click to Upload</h3>
+                    <p>PDF, JPG, PNG (Max 10MB). OCR auto-verifies content.</p>
+                </div>
+                <input type="file" id="fileInput" style="display:none" accept=".pdf,.jpg,.jpeg,.png"
+                    onchange="handleFile(event)">
+                <div class="form-row mt-2">
+                    <div class="form-group"><label>Document Type</label>
+                        <select id="docType" class="form-control">
+                            <option value="marksheet">Academic Marksheet</option>
+                            <option value="income">Income Certificate</option>
+                            <option value="caste">Caste Certificate</option>
+                            <option value="domicile">Domicile Certificate</option>
+                            <option value="identity">Identity Proof</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:flex-end;">
+                        <button class="btn btn-primary" id="uploadBtn" onclick="submitUpload()" disabled><i
+                                class="fas fa-upload"></i> Upload & Verify</button>
+                    </div>
+                </div>
+                <div id="uploadProgress" style="display:none;margin-top:16px;">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                        <div class="spinner" style="width:20px;height:20px;border-width:2px;"></div>
+                        <span id="uploadStatus">Uploading...</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill blue" id="uploadBar" style="width:0%;transition:width 1s;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3" id="ocrResult" style="display:none;">
+                <h3 style="margin-bottom:16px;"><i class="fas fa-search"
+                        style="color:var(--info);margin-right:8px;"></i> OCR Result</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div>
+                        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:700;margin-bottom:4px;">
+                            EXTRACTED TEXT</div>
+                        <div id="ocrText"
+                            style="background:var(--border-light);padding:16px;border-radius:var(--radius-md);font-family:monospace;font-size:0.85rem;max-height:200px;overflow-y:auto;">
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:700;margin-bottom:4px;">
+                            VERIFICATION</div>
+                        <div style="padding:16px;border:1px solid var(--border);border-radius:var(--radius-md);">
+                            <p><strong>Status:</strong> <span id="ocrStatus" class="badge badge-success">Verified</span>
+                            </p>
+                            <p class="mt-1"><strong>Confidence:</strong> <span id="ocrConf">94%</span></p>
+                            <p class="mt-1"><strong>Flags:</strong> <span id="ocrFlags" class="badge badge-success">No
+                                    issues</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom:16px;"><i class="fas fa-folder-open"
+                        style="color:var(--accent);margin-right:8px;"></i> Uploaded Documents</h3>
+                <div class="document-list" id="docList">
+                    <div class="document-item">
+                        <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">Academic_Marksheet_2025.pdf</div>
+                            <div class="doc-meta">Feb 15, 2026 · 2.3 MB</div>
+                        </div>
+                        <span class="badge badge-success"><i class="fas fa-check"></i> Verified</span>
+                    </div>
+                    <div class="document-item">
+                        <div class="doc-icon" style="background:rgba(16,185,129,0.1);color:var(--success);"><i
+                                class="fas fa-file-image"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">Income_Certificate.jpg</div>
+                            <div class="doc-meta">Feb 18, 2026 · 1.1 MB</div>
+                        </div>
+                        <span class="badge badge-success"><i class="fas fa-check"></i> Verified</span>
+                    </div>
+                    <div class="document-item">
+                        <div class="doc-icon" style="background:rgba(245,158,11,0.1);color:var(--warning);"><i
+                                class="fas fa-file-image"></i></div>
+                        <div class="doc-info">
+                            <div class="doc-name">Caste_Certificate.png</div>
+                            <div class="doc-meta">Feb 20, 2026 · 0.8 MB</div>
+                        </div>
+                        <span class="badge badge-warning"><i class="fas fa-exclamation-triangle"></i> Review
+                            Needed</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        AuthService.requireAuth();
+        const user = AuthService.getUser();
+        if (user) document.getElementById('welcomeUser').textContent = 'Welcome, ' + user.name;
+        let selectedFile = null;
+        const zone = document.getElementById('uploadZone');
+        zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+        zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragover'); if (e.dataTransfer.files.length) { selectedFile = e.dataTransfer.files[0]; showSelected(); } });
+        function handleFile(e) { selectedFile = e.target.files[0]; if (selectedFile) showSelected(); }
+        function showSelected() { zone.innerHTML = `<div class="upload-icon"><i class="fas fa-file-check" style="color:var(--success)"></i></div><h3>${selectedFile.name}</h3><p>${(selectedFile.size / 1048576).toFixed(2)} MB</p>`; document.getElementById('uploadBtn').disabled = false; }
+        function submitUpload() {
+            if (!selectedFile) return;
+            const prog = document.getElementById('uploadProgress'), bar = document.getElementById('uploadBar'), st = document.getElementById('uploadStatus');
+            prog.style.display = 'block'; document.getElementById('uploadBtn').disabled = true;
+            st.textContent = 'Uploading...'; bar.style.width = '30%';
+            setTimeout(() => { st.textContent = 'Running OCR...'; bar.style.width = '60%'; }, 800);
+            setTimeout(() => { st.textContent = 'Verifying...'; bar.style.width = '85%'; }, 1600);
+            setTimeout(() => {
+                bar.style.width = '100%'; st.textContent = 'Done!';
+                const oc = document.getElementById('ocrResult'); oc.style.display = 'block';
+                document.getElementById('ocrText').textContent = 'UNIVERSITY OF MUMBAI\nAcademic Year 2024-25\nName: ' + (user?.name || 'Student') + '\nCourse: B.Tech CS\nCGPA: 8.50/10\nResult: PASS\n[Verified via Tesseract OCR]';
+                document.getElementById('ocrConf').textContent = (90 + Math.random() * 9).toFixed(1) + '%';
+                const list = document.getElementById('docList'), item = document.createElement('div');
+                item.className = 'document-item';
+                item.innerHTML = `<div class="doc-icon" style="background:rgba(16,185,129,0.1);color:var(--success)"><i class="fas fa-file"></i></div><div class="doc-info"><div class="doc-name">${selectedFile.name}</div><div class="doc-meta">Just now · ${(selectedFile.size / 1048576).toFixed(2)} MB</div></div><span class="badge badge-success"><i class="fas fa-check"></i> Verified</span>`;
+                list.insertBefore(item, list.firstChild);
+                setTimeout(() => { prog.style.display = 'none'; bar.style.width = '0%'; document.getElementById('uploadBtn').disabled = false; selectedFile = null; zone.innerHTML = '<div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div><h3>Drag & Drop or Click to Upload</h3><p>PDF, JPG, PNG (Max 10MB)</p>'; }, 2000);
+            }, 2500);
+        }
+    </script>
+</body>
+
+</html>

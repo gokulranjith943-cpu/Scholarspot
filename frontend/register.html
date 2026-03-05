@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Create your free ScholarSpot student account to get AI-powered scholarship recommendations.">
+    <title>Register - ScholarSpot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-page">
+        <div class="auth-card" style="max-width:560px;">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                ScholarSpot
+            </div>
+            <h2>Create Your Account</h2>
+            <p class="subtitle">Start finding scholarships matched to your profile</p>
+
+            <div id="registerError"
+                style="display:none;background:rgba(239,68,68,0.1);border:1px solid var(--danger);border-radius:var(--radius-md);padding:12px;margin-bottom:16px;color:var(--danger);font-size:0.88rem;text-align:center;">
+            </div>
+            <div id="registerSuccess"
+                style="display:none;background:rgba(16,185,129,0.1);border:1px solid var(--success);border-radius:var(--radius-md);padding:12px;margin-bottom:16px;color:var(--success);font-size:0.88rem;text-align:center;">
+            </div>
+
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@university.edu" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password</label>
+                        <div style="position:relative;">
+                            <input type="password" id="password" class="form-control" placeholder="Min 8 characters"
+                                required minlength="8" style="padding-right:42px;">
+                            <button type="button" onclick="togglePassword('password', this)"
+                                style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-light);font-size:1rem;padding:4px;"
+                                title="Show password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                        <div style="position:relative;">
+                            <input type="password" id="confirmPassword" class="form-control"
+                                placeholder="Repeat password" required style="padding-right:42px;">
+                            <button type="button" onclick="togglePassword('confirmPassword', this)"
+                                style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-light);font-size:1rem;padding:4px;"
+                                title="Show password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;">
+                <p style="font-weight:600;font-size:0.92rem;margin-bottom:16px;color:var(--text);">
+                    <i class="fas fa-graduation-cap" style="color:var(--secondary);"></i> Academic Information
+                </p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="course">Course / Program</label>
+                        <select id="course" class="form-control" required>
+                            <option value="">Select Course</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="B.E.">B.E.</option>
+                            <option value="M.Tech">M.Tech</option>
+                            <option value="M.E.">M.E.</option>
+                            <option value="BCA">BCA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="B.Sc">B.Sc</option>
+                            <option value="M.Sc">M.Sc</option>
+                            <option value="MBA">MBA</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="gpa">GPA / CGPA (out of 10)</label>
+                        <input type="number" id="gpa" class="form-control" placeholder="8.5" step="0.01" min="0"
+                            max="10" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="General">General</option>
+                            <option value="OBC">OBC</option>
+                            <option value="SC">SC</option>
+                            <option value="ST">ST</option>
+                            <option value="EWS">EWS</option>
+                            <option value="Minority">Minority</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="income">Annual Family Income (₹)</label>
+                        <input type="number" id="income" class="form-control" placeholder="300000" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="location">State / Location</label>
+                    <select id="location" class="form-control" required>
+                        <option value="">Select State</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;"
+                    id="registerBtn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <p class="footer-text">
+                Already have an account? <a href="login.html">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function togglePassword(fieldId, btn) {
+            const input = document.getElementById(fieldId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+                btn.title = 'Hide password';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+                btn.title = 'Show password';
+            }
+        }
+        if (AuthService.isAuthenticated()) {
+            window.location.href = 'dashboard.html';
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const btn = document.getElementById('registerBtn');
+            const errorDiv = document.getElementById('registerError');
+            const successDiv = document.getElementById('registerSuccess');
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Passwords do not match.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;"></div> Creating account...';
+            btn.disabled = true;
+
+            try {
+                const payload = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    password: password,
+                    course: document.getElementById('course').value,
+                    gpa: parseFloat(document.getElementById('gpa').value),
+                    category: document.getElementById('category').value,
+                    income: parseInt(document.getElementById('income').value),
+                    location: document.getElementById('location').value
+                };
+                await API.post('/api/auth/register', payload);
+                successDiv.textContent = 'Account created successfully! Redirecting to login...';
+                successDiv.style.display = 'block';
+                setTimeout(() => window.location.href = 'login.html', 2000);
+            } catch (err) {
+                errorDiv.textContent = err.message || 'Registration failed. Please try again.';
+                errorDiv.style.display = 'block';
+                btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>
